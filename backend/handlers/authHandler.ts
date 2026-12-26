@@ -10,16 +10,18 @@ function setAuthCookies(
   refreshToken: string,
   refreshExpiresAt: Date
 ): void {
+  const sameSite = config.isProd ? ('none' as const) : ('lax' as const);
+
   res.cookie(config.accessCookieName, accessToken, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite,
     secure: config.isProd,
     maxAge: config.accessTokenMaxAgeMs,
     path: '/',
   });
   res.cookie(config.refreshCookieName, refreshToken, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite,
     secure: config.isProd,
     expires: refreshExpiresAt,
     path: '/',
@@ -27,15 +29,17 @@ function setAuthCookies(
 }
 
 function clearAuthCookies(res: Response): void {
+  const sameSite = config.isProd ? ('none' as const) : ('lax' as const);
+
   res.clearCookie(config.accessCookieName, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite,
     secure: config.isProd,
     path: '/',
   });
   res.clearCookie(config.refreshCookieName, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite,
     secure: config.isProd,
     path: '/',
   });

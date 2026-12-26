@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import cookieParser from 'cookie-parser';
+import cors from 'cors';
 import express from 'express';
+import { config } from './config/index.js';
 import type { QueryablePool } from './database/db.js';
 import { AuthHandler } from './handlers/authHandler.js';
 import { DocumentHandler } from './handlers/documentHandler.js';
@@ -21,6 +23,12 @@ import { logger } from './utils/logger.js';
 export function createApp(pool: QueryablePool) {
   const app = express();
 
+  app.use(
+    cors({
+      origin: config.frontendUrl,
+      credentials: true,
+    })
+  );
   app.use(express.json({ limit: '2mb' }));
   app.use(cookieParser());
   app.use(requestLogger);

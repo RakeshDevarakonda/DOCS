@@ -1,5 +1,7 @@
 import type { DocumentDetail, DocumentListItem, DocumentShare, ShareRole, User } from '../types';
 
+const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || '';
+
 async function request<T>(
   url: string,
   options: RequestInit = {},
@@ -10,7 +12,8 @@ async function request<T>(
     ? {}
     : { 'Content-Type': 'application/json' };
 
-  const res = await fetch(url, {
+  const fullUrl = url.startsWith('http') ? url : `${API_BASE}${url}`;
+  const res = await fetch(fullUrl, {
     credentials: 'include',
     ...options,
     headers: {
@@ -20,7 +23,7 @@ async function request<T>(
   });
 
   if (res.status === 401 && retryOnUnauthorized && !url.startsWith('/api/auth/refresh')) {
-    const refreshRes = await fetch('/api/auth/refresh', {
+    const refreshRes = await fetch(`${API_BASE}/api/auth/refresh`, {
       method: 'POST',
       credentials: 'include',
     });

@@ -11,6 +11,7 @@ export const config = {
     database: process.env.DB_NAME || 'ajaia_docs',
   },
   isProd: process.env.NODE_ENV === 'production',
+  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
   jwtSecret: process.env.JWT_SECRET || 'ajaia-dev-jwt-secret-change-in-prod',
   accessTokenTtl: '15m',
   accessTokenMaxAgeMs: 15 * 60 * 1000, // 15 minutes

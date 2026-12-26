@@ -11,5 +11,6 @@
 - `WALKTHROUGH_VIDEO_URL.txt` — Walkthrough video link + recording outline
 
 ## Live Deployment & Video
-- **Live URL:** `<ADD_YOUR_DEPLOYED_URL_HERE>`
+- **Live Frontend URL:** https://docs-six-ebon-96.vercel.app
+- **Live Backend API URL:** https://docs-gc3p.onrender.com
 - **Walkthrough Video:** See `WALKTHROUGH_VIDEO_URL.txt`

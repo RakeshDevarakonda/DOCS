@@ -2,6 +2,10 @@
 
 A lightweight collaborative document editor built for **Ajaia LLC**, featuring rich-text editing (Jodit), PostgreSQL persistence, `.txt` / `.md` / `.docx` file import, and role-based document sharing.
 
+## Live Deployment
+- **Frontend:** https://docs-six-ebon-96.vercel.app
+- **Backend API:** https://docs-gc3p.onrender.com
+
 ## Project Structure
 - `backend/` — Express + TypeScript + PostgreSQL (`routes/`, `handlers/`, `services/`, `repositories/`, `middleware/`, `database/`, `config/`, `validators/`, `utils/`)
 - `frontend/` — React + TypeScript + Redux Toolkit + Tailwind CSS + Jodit Rich Text Editor (`store/`, `components/`, `services/`, `utils/`, `types/`)

@@ -13,4 +13,3 @@
 ## Live Deployment & Video
 - **Live Frontend URL:** https://docs-six-ebon-96.vercel.app
 - **Live Backend API URL:** https://docs-gc3p.onrender.com
-- **Walkthrough Video:** See `WALKTHROUGH_VIDEO_URL.txt`

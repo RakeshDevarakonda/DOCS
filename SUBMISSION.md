@@ -13,3 +13,8 @@
 ## Live Deployment & Video
 - **Live Frontend URL:** https://docs-six-ebon-96.vercel.app
 - **Live Backend API URL:** https://docs-gc3p.onrender.com
+
+## Screenshots
+- `screenshots/login.png` — Login & 1-Click Demo Account Switcher
+- `screenshots/dashboard.png` — Workspace Dashboard (Owned vs. Shared with me)
+- `screenshots/editor.png` — Jodit Rich-Text Document Editor

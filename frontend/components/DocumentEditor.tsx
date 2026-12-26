@@ -269,14 +269,21 @@ export function DocumentEditor({
               </span>
             )}
 
-            <a
-              href={`/api/documents/${doc.id}/export`}
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await api.documents.exportMarkdown(doc.id, title);
+                } catch (err) {
+                  onToast('error', err instanceof Error ? err.message : 'Export failed');
+                }
+              }}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
               title="Export as Markdown"
             >
               <Download className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Export .md</span>
-            </a>
+            </button>
 
             <button
               type="button"

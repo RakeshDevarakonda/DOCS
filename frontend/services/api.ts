@@ -112,5 +112,31 @@ export const api = {
       request<{ ok: boolean }>(`/api/documents/${id}/shares/${userId}`, {
         method: 'DELETE',
       }),
+    exportMarkdown: async (id: string, fallbackTitle: string) => {
+      const url = `${API_BASE}/api/documents/${id}/export`;
+      let res = await fetch(url, { credentials: 'include' });
+      if (res.status === 401) {
+        const refreshRes = await fetch(`${API_BASE}/api/auth/refresh`, {
+          method: 'POST',
+          credentials: 'include',
+        });
+        if (refreshRes.ok) {
+          res = await fetch(url, { credentials: 'include' });
+        }
+      }
+      if (!res.ok) {
+        throw new Error('Failed to export document');
+      }
+      const blob = await res.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      const safeName = fallbackTitle.replace(/[^a-z0-9-_ ]/gi, '').trim() || 'document';
+      a.download = `${safeName}.md`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(blobUrl);
+    },
   },
 };
